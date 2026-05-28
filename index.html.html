@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is This Worth Staying For? — The Avoidant Relationship Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C0392B;
+    --red-light: #FAEDEA;
+    --red-mid: #E8857A;
+    --gold: #C9982A;
+    --gold-light: #FEF8E7;
+    --dark: #1C2833;
+    --mid: #566573;
+    --light: #F4F6F7;
+    --green: #1A7A4A;
+    --green-light: #EAFAF1;
+    --orange: #D35400;
+    --orange-light: #FEF0E6;
+    --white: #FFFFFF;
+    --border: #E0E3E7;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F9F7F4;
+    color: var(--dark);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* COVER */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  #cover::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,57,43,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #cover::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,152,42,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red-mid);
+    margin-bottom: 1.5rem;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+  }
+  .cover-title em {
+    font-style: italic;
+    color: var(--red-mid);
+  }
+  .cover-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cover-meta-item {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+  }
+  .cover-meta-item strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2px;
+  }
+  .btn-start {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+  .btn-start:hover { background: #a93226; transform: translateY(-1px); }
+  .btn-start:active { transform: translateY(0); }
+  .cover-note {
+    margin-top: 1.5rem;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-style: italic;
+  }
+
+  /* QUIZ WRAPPER */
+  #quiz-wrapper {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* PROGRESS BAR */
+  .progress-header {
+    margin-bottom: 2.5rem;
+    position: sticky;
+    top: 0;
+    background: #F9F7F4;
+    padding: 1.2rem 0 1rem;
+    z-index: 10;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-section {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .progress-count {
+    font-size: 12px;
+    color: var(--mid);
+  }
+  .progress-bar-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--red);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* SECTION INTRO */
+  .section-intro {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2rem;
+  }
+  .section-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+  }
+  .section-intro p {
+    font-size: 0.875rem;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  /* QUESTION */
+  .question-block {
+    margin-bottom: 2rem;
+    animation: fadeUp 0.3s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .question-number {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .question-subtext {
+    font-size: 0.8rem;
+    color: var(--mid);
+    margin-top: -0.6rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.85rem 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--dark);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .option:hover {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .option.selected {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .option-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .option.selected .option-dot {
+    border-color: var(--red);
+    background: var(--red);
+  }
+  .option.selected .option-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0;
+    color: var(--border);
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-divider span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    white-space: nowrap;
+  }
+
+  /* NAV BUTTONS */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn-back {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--mid);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-back:hover { border-color: var(--mid); color: var(--dark); }
+  .btn-next {
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-next:hover { background: #2c3e50; }
+  .btn-next:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-results {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 0.85rem 2.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-results:hover { background: #a93226; }
+  .btn-results:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* RESULTS */
+  #results-wrapper {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .results-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .results-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1rem;
+  }
+  .results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .results-subtitle {
+    font-size: 1rem;
+    color: var(--mid);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* SCORE DISPLAY */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .score-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .score-card-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+  .score-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .score-card-sub {
+    font-size: 11px;
+    color: var(--mid);
+    margin-top: 4px;
+  }
+
+  /* OUTCOME ZONES */
+  .outcome-zone {
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid;
+  }
+  .zone-green { background: var(--green-light); border-color: var(--green); }
+  .zone-orange { background: var(--orange-light); border-color: var(--orange); }
+  .zone-red { background: var(--red-light); border-color: var(--red); }
+
+  .outcome-zone h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .zone-green h3 { color: var(--green); }
+  .zone-orange h3 { color: var(--orange); }
+  .zone-red h3 { color: var(--red); }
+
+  .outcome-zone p {
+    font-size: 0.95rem;
+    color: var(--dark);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .outcome-zone ul {
+    margin-top: 1rem;
+    padding-left: 1.2rem;
+  }
+  .outcome-zone ul li {
+    font-size: 0.9rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* SECTION BREAKDOWNS */
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 520px) { .breakdown-grid { grid-template-columns: 1fr; } }
+
+  .breakdown-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+  .breakdown-card-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 10px;
+  }
+  .breakdown-bar-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .breakdown-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease 0.3s;
+  }
+  .breakdown-score-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--mid);
+  }
+  .breakdown-score-row strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  /* KEY INSIGHTS */
+  .insights-section {
+    margin-bottom: 2rem;
+  }
+  .insights-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+  .insight-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+  .insight-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .insight-text {
+    font-size: 0.875rem;
+    color: var(--dark);
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  /* QUOTE */
+  .result-quote {
+    background: var(--dark);
+    border-radius: 10px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .result-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  /* RESTART */
+  .restart-row {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn-restart {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    color: var(--mid);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .btn-restart:hover { border-color: var(--mid); color: var(--dark); }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* DISCLAIMER SCREEN */
+  #disclaimer-wrapper {
+    display: none;
+    min-height: 100vh;
+    background: #F9F7F4;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+  }
+  .disclaimer-inner {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .disclaimer-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+  }
+  .disclaimer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+  .disclaimer-body {
+    font-size: 0.95rem;
+    color: var(--dark);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .disclaimer-body strong {
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .disclaimer-alert {
+    background: #fff8f0;
+    border: 1px solid #e8a87c;
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+  .disclaimer-alert p {
+    font-size: 0.875rem;
+    color: var(--dark);
+    line-height: 1.65;
+    margin-bottom: 0.5rem;
+  }
+  .disclaimer-alert p:last-child { margin-bottom: 0; }
+  .disclaimer-alert strong {
+    font-weight: 500;
+    color: var(--orange);
+  }
+  .disclaimer-footer {
+    font-size: 0.875rem;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  .disclaimer-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-continue {
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-continue:hover { background: #2c3e50; }
+  .btn-go-back-cover {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.85rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--mid);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .btn-go-back-cover:hover { border-color: var(--mid); color: var(--dark); }
+
+  /* ABUSE CHECK */
+  .abuse-check {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .abuse-check-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .abuse-check-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .abuse-check-sub {
+    font-size: 0.8rem;
+    color: var(--mid);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .abuse-warning {
+    display: none;
+    background: #fff3cd;
+    border: 1px solid #f0ad4e;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .abuse-warning p {
+    font-size: 0.875rem;
+    color: #7d4e00;
+    line-height: 1.65;
+    margin-bottom: 0.4rem;
+  }
+  .abuse-warning p:last-child { margin-bottom: 0; }
+  .abuse-warning strong { font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <p class="cover-tag">The Avoidant Behavior Decoder</p>
+  <h1 class="cover-title">Is This Worth<br><em>Staying For?</em></h1>
+  <p class="cover-sub">A structured decision tool based on attachment theory research and 20 questions about your actual experience — not your hope for what it could be.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>20</strong>Questions</div>
+    <div class="cover-meta-item"><strong>4</strong>Dimensions</div>
+    <div class="cover-meta-item"><strong>~8</strong>Minutes</div>
+  </div>
+  <button class="btn-start" onclick="showDisclaimer()">Begin the Quiz</button>
+  <p class="cover-note">Answer based on what's actually happening — not what you hope is happening.</p>
+</div>
+
+<!-- DISCLAIMER -->
+<div id="disclaimer-wrapper" style="display:none;padding:4rem 1.5rem;min-height:100vh;background:#F9F7F4;">
+  <div class="disclaimer-inner">
+    <p class="disclaimer-eyebrow">Before you begin</p>
+    <h2 class="disclaimer-title">This quiz is a thinking tool.<br>Not a verdict.</h2>
+    <p class="disclaimer-body">This quiz was built to help you organize what you already know — to turn a feeling into something you can look at clearly. It draws on attachment theory research and real patterns from real relationships.</p>
+    <p class="disclaimer-body"><strong>What it is:</strong> a structured framework for reflection, built from Levine and Heller's research on adult attachment and the real experiences of people in anxious-avoidant dynamics.</p>
+    <p class="disclaimer-body"><strong>What it is not:</strong> a diagnosis, a professional assessment, or a decision made for you. No score can know the full complexity of your relationship, your history, or your heart. The choice — to stay, to leave, to ask for more — is entirely and only yours.</p>
+    <div class="disclaimer-alert">
+      <p><strong>One important thing to name before we start:</strong></p>
+      <p>This quiz is designed for avoidant attachment patterns — emotional unavailability, inconsistency, hot-cold cycles. It is not designed for relationships involving emotional abuse, controlling behavior, threats, or harm to your safety.</p>
+      <p>If any of those things are present, this quiz is not the right tool — and what you are experiencing is not an attachment style problem. Please reach out to someone you trust, a therapist, or a crisis support line.</p>
+    </div>
+    <p class="disclaimer-footer">If you're ready to proceed: answer honestly, not hopefully. The more truthful your answers, the more useful your results.</p>
+    <div class="disclaimer-actions">
+      <button class="btn-continue" onclick="startQuiz()">I understand — start the quiz</button>
+      <button class="btn-go-back-cover" onclick="goBackToCover()">Go back</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRE-RESULTS PAUSE -->
+<div id="preresults-wrapper" style="display:none;padding:4rem 1.5rem;min-height:100vh;background:#F9F7F4;">
+  <div class="disclaimer-inner">
+    <p class="disclaimer-eyebrow">Before your results</p>
+    <h2 class="disclaimer-title">One moment before<br>you see your score.</h2>
+    <p class="disclaimer-body">You've answered 20 questions honestly. What comes next is a framework — a way of looking at what you've described — not a final word on your relationship or on you.</p>
+    <p class="disclaimer-body">Your results will point you in a direction. They won't make the decision. That belongs to you — and only to you.</p>
+    <p class="disclaimer-body">Read your results the way you'd read a map, not a verdict. A map shows you where you are. It doesn't tell you where to go.</p>
+    <div class="disclaimer-actions" style="margin-top:2rem;">
+      <button class="btn-continue" onclick="renderResults()">Show my results</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-wrapper">
+  <div class="progress-header">
+    <div class="progress-meta">
+      <span class="progress-section" id="section-label">Section 1 of 4</span>
+      <span class="progress-count" id="progress-count">Question 1 of 20</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+  </div>
+  <div id="questions-container"></div>
+  <div class="nav-buttons">
+    <button class="btn-back" id="btn-back" onclick="goBack()">← Back</button>
+    <button class="btn-next" id="btn-next" onclick="goNext()" disabled>Next →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results-wrapper"></div>
+
+<script>
+const SECTIONS = [
+  {
+    id: 'effort',
+    label: 'Section 1 — Effort & Reciprocity',
+    title: 'Effort & Reciprocity',
+    description: 'Who is actually carrying this relationship — and what does the balance look like over time.',
+    color: '#C0392B',
+    questions: [
+      {
+        id: 'q1',
+        text: 'When you think about the last month, who initiates contact more often?',
+        sub: 'Texts, calls, plans — not just responses.',
+        options: [
+          { text: 'Almost always me', score: 0 },
+          { text: 'Mostly me, he responds but rarely starts', score: 1 },
+          { text: 'Roughly equal', score: 3 },
+          { text: 'He initiates as often as I do', score: 4 },
+        ]
+      },
+      {
+        id: 'q2',
+        text: 'When you need emotional support, does he show up for you?',
+        sub: null,
+        options: [
+          { text: 'Rarely or never — he disappears when I need him most', score: 0 },
+          { text: 'Sometimes, but only on his terms or when it\'s convenient for him', score: 1 },
+          { text: 'Usually, though inconsistently', score: 2 },
+          { text: 'Yes, consistently', score: 4 },
+        ]
+      },
+      {
+        id: 'q3',
+        text: 'Does he acknowledge when his behavior has hurt you?',
+        sub: 'Not just apologize — actually acknowledge the impact.',
+        options: [
+          { text: 'No. Conversations about my feelings either go nowhere or get turned around on me', score: 0 },
+          { text: 'Rarely. He acknowledges minimally but doesn\'t seem to take it seriously', score: 1 },
+          { text: 'Sometimes. It depends on the situation', score: 2 },
+          { text: 'Yes, he takes it seriously when I tell him something hurt', score: 4 },
+        ]
+      },
+      {
+        id: 'q4',
+        text: 'How would you describe the effort balance across the last 3 months?',
+        sub: null,
+        options: [
+          { text: 'I carry almost all of it. The relationship exists because I make it exist', score: 0 },
+          { text: 'I carry significantly more. He participates but doesn\'t drive', score: 1 },
+          { text: 'Uneven but there are stretches of balance', score: 2 },
+          { text: 'Mostly equal. Both of us invest', score: 4 },
+        ]
+      },
+      {
+        id: 'q5',
+        text: 'When he asks for space or goes cold, what happens to your needs during that time?',
+        sub: null,
+        options: [
+          { text: 'They disappear completely. I focus entirely on giving him what he needs', score: 0 },
+          { text: 'I set them aside and wait, hoping he\'ll come back', score: 1 },
+          { text: 'I try to maintain my own life but it\'s hard', score: 2 },
+          { text: 'I continue to meet my own needs and we reconnect when he\'s ready', score: 4 },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'growth',
+    label: 'Section 2 — Growth vs. Cycling',
+    title: 'Growth vs. Cycling',
+    description: 'Is his behavior changing over time — or is the same pattern repeating with different packaging?',
+    color: '#C9982A',
+    questions: [
+      {
+        id: 'q6',
+        text: 'Has he ever named his own avoidant patterns without you pointing them out first?',
+        sub: null,
+        options: [
+          { text: 'No. He either doesn\'t see the pattern or doesn\'t acknowledge it', score: 0 },
+          { text: 'Once or twice, but it didn\'t lead to any change', score: 1 },
+          { text: 'Yes, occasionally — with varying follow-through', score: 2 },
+          { text: 'Yes, and he actively works on it', score: 4 },
+        ]
+      },
+      {
+        id: 'q7',
+        text: 'How long have the hot-cold cycles been happening?',
+        sub: 'The pattern of getting close, then withdrawal, then warmth again.',
+        options: [
+          { text: 'More than a year with no sign of shortening', score: 0 },
+          { text: '6-12 months — consistent pattern, no real change', score: 1 },
+          { text: 'The cycles exist but they seem to be getting shorter or less intense', score: 3 },
+          { text: 'Under 6 months, or the cycles are clearly improving', score: 4 },
+        ]
+      },
+      {
+        id: 'q8',
+        text: 'Is he in therapy or actively doing any inner work?',
+        sub: null,
+        options: [
+          { text: 'No, and he dismisses the idea or has no interest in it', score: 0 },
+          { text: 'No, but he acknowledges it might help', score: 1 },
+          { text: 'He\'s considered it or tried it briefly', score: 2 },
+          { text: 'Yes, actively — and it\'s showing in his behavior', score: 4 },
+        ]
+      },
+      {
+        id: 'q9',
+        text: 'When he comes back after a withdrawal or disappearance, what does that look like?',
+        sub: null,
+        options: [
+          { text: 'Warm, like nothing happened. No acknowledgment, just resuming', score: 0 },
+          { text: 'An apology, but it repeats the same way every time', score: 1 },
+          { text: 'He acknowledges it but can\'t fully explain what happened', score: 2 },
+          { text: 'He engages with what happened and shows something has shifted', score: 4 },
+        ]
+      },
+      {
+        id: 'q10',
+        text: 'Compared to 6 months ago, how does the relationship feel?',
+        sub: null,
+        options: [
+          { text: 'The same or worse. I\'m more depleted now than I was then', score: 0 },
+          { text: 'Mostly the same. Progress is too slow to notice', score: 1 },
+          { text: 'Slightly better in some ways, though core patterns haven\'t changed', score: 2 },
+          { text: 'Noticeably better. I can see real movement', score: 4 },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'cost',
+    label: 'Section 3 — The Cost to You',
+    title: 'The Cost to You',
+    description: 'What this relationship is doing to your nervous system, your identity, and your daily life.',
+    color: '#D35400',
+    questions: [
+      {
+        id: 'q11',
+        text: 'How often do you feel anxious about the relationship on an average day?',
+        sub: 'Checking your phone, analyzing messages, wondering where you stand.',
+        options: [
+          { text: 'Constantly. It occupies a significant part of my mental bandwidth every day', score: 0 },
+          { text: 'Often — especially when things are quiet or after a conflict', score: 1 },
+          { text: 'Sometimes, usually triggered by specific situations', score: 2 },
+          { text: 'Rarely. I feel generally stable and secure in the relationship', score: 4 },
+        ]
+      },
+      {
+        id: 'q12',
+        text: 'Has being in this relationship changed who you are?',
+        sub: 'More anxious, less confident, more guarded, smaller.',
+        options: [
+          { text: 'Yes, significantly. I don\'t fully recognize myself compared to before', score: 0 },
+          { text: 'Yes, somewhat. I\'ve become more anxious or less secure', score: 1 },
+          { text: 'A little, but I\'ve been able to maintain my sense of self', score: 2 },
+          { text: 'No, I feel like myself — or more myself — in this relationship', score: 4 },
+        ]
+      },
+      {
+        id: 'q13',
+        text: 'When something in your life goes wrong (not related to him), do you feel you have his support?',
+        sub: null,
+        options: [
+          { text: 'No. I don\'t go to him with problems because I know he won\'t show up', score: 0 },
+          { text: 'Rarely. He might say the right things but doesn\'t actually do much', score: 1 },
+          { text: 'Sometimes — inconsistently', score: 2 },
+          { text: 'Yes. He shows up for me in real ways outside of the relationship drama', score: 4 },
+        ]
+      },
+      {
+        id: 'q14',
+        text: 'Are your basic relationship needs — consistency, communication, presence — being met?',
+        sub: null,
+        options: [
+          { text: 'No. I have minimized my needs to the point where I barely ask for anything — and still don\'t get it', score: 0 },
+          { text: 'Occasionally, in bursts, but not reliably', score: 1 },
+          { text: 'Some of them, some of the time', score: 2 },
+          { text: 'Yes, mostly — with normal relationship imperfection', score: 4 },
+        ]
+      },
+      {
+        id: 'q15',
+        text: 'If this relationship stays exactly as it is for another two years, how do you feel?',
+        sub: 'Be honest with this one. Your gut knows.',
+        options: [
+          { text: 'I would not survive it intact. This is not sustainable', score: 0 },
+          { text: 'I would be exhausted and diminished. I\'d lose more of myself', score: 1 },
+          { text: 'I\'d manage, but I\'d be settling for less than I want', score: 2 },
+          { text: 'I think I could be okay — if things don\'t get worse', score: 3 },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'clarity',
+    label: 'Section 4 — Clarity & Your Inner Knowing',
+    title: 'Clarity & Your Inner Knowing',
+    description: 'What you already know — separate from hope, fear, or love.',
+    color: '#1A7A4A',
+    questions: [
+      {
+        id: 'q16',
+        text: 'Deep down, do you believe he wants the same kind of relationship you want?',
+        sub: 'Not that he wants you — but that he wants what you\'re wanting.',
+        options: [
+          { text: 'No. I think we want fundamentally different things', score: 0 },
+          { text: 'I don\'t know. His signals are too mixed to tell', score: 1 },
+          { text: 'I think he wants it eventually but isn\'t ready or capable right now', score: 2 },
+          { text: 'Yes, I genuinely believe we want the same things', score: 4 },
+        ]
+      },
+      {
+        id: 'q17',
+        text: 'Have you told him clearly — not hinted, but said directly — what you need?',
+        sub: null,
+        options: [
+          { text: 'Yes, clearly and more than once. It has not changed anything', score: 0 },
+          { text: 'I\'ve tried but it either gets deflected or leads to conflict', score: 1 },
+          { text: 'Partially. I\'ve softened it so much I\'m not sure he understood', score: 2 },
+          { text: 'Yes, and he has made real effort in response', score: 4 },
+        ]
+      },
+      {
+        id: 'q18',
+        text: 'Do you feel emotionally safe with him?',
+        sub: 'Safe to express what you feel without it being turned against you or dismissed.',
+        options: [
+          { text: 'No. I self-censor constantly to avoid his reaction or withdrawal', score: 0 },
+          { text: 'Sometimes. It depends entirely on his mood or state', score: 1 },
+          { text: 'Mostly, for lighter things — less so for deeper needs', score: 2 },
+          { text: 'Yes. I can be honest with him without fear', score: 4 },
+        ]
+      },
+      {
+        id: 'q19',
+        text: 'If a close friend described this exact relationship dynamic to you, what would you tell them?',
+        sub: null,
+        options: [
+          { text: 'I would tell them to leave. The pattern is too entrenched', score: 0 },
+          { text: 'I would tell them to give it a clear deadline, then leave if nothing changes', score: 1 },
+          { text: 'I would tell them it\'s not hopeless, but they need honest answers first', score: 2 },
+          { text: 'I would tell them the effort is real and worth staying for', score: 4 },
+        ]
+      },
+      {
+        id: 'q20',
+        text: 'Separate from love — separate from history and hope — do you feel good in this relationship more than you feel anxious, depleted, or confused?',
+        sub: 'This question measures the ratio, not the peak moments.',
+        options: [
+          { text: 'No. The anxiety, depletion, and confusion outweigh the good by a significant margin', score: 0 },
+          { text: 'Mostly not. The good moments exist but they\'re not the majority', score: 1 },
+          { text: 'It\'s roughly even — hard to call', score: 2 },
+          { text: 'Yes. I feel more good than not, overall', score: 4 },
+        ]
+      },
+    ]
+  },
+];
+
+// Flatten questions with section info
+const ALL_QUESTIONS = [];
+SECTIONS.forEach((section, si) => {
+  section.questions.forEach((q, qi) => {
+    ALL_QUESTIONS.push({ ...q, sectionIndex: si, questionInSection: qi });
+  });
+});
+
+const TOTAL = ALL_QUESTIONS.length;
+let currentQ = 0;
+const answers = {};
+
+function startQuiz() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('quiz-wrapper').style.display = 'block';
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = ALL_QUESTIONS[currentQ];
+  const section = SECTIONS[q.sectionIndex];
+
+  // Progress
+  document.getElementById('progress-fill').style.width = ((currentQ / TOTAL) * 100) + '%';
+  document.getElementById('progress-count').textContent = `Question ${currentQ + 1} of ${TOTAL}`;
+  document.getElementById('section-label').textContent = section.label;
+
+  // Back button
+  document.getElementById('btn-back').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+
+  // Next/submit
+  const isLast = currentQ === TOTAL - 1;
+  const nextBtn = document.getElementById('btn-next');
+  if (isLast) {
+    nextBtn.textContent = 'See My Results →';
+    nextBtn.className = 'btn-results';
+    nextBtn.onclick = showResults;
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.className = 'btn-next';
+    nextBtn.onclick = goNext;
+  }
+  nextBtn.disabled = answers[q.id] === undefined;
+
+  // Render container
+  const container = document.getElementById('questions-container');
+  let html = '';
+
+  // Section intro if first Q in section
+  if (q.questionInSection === 0) {
+    html += `<div class="section-intro">
+      <h2>${section.title}</h2>
+      <p>${section.description}</p>
+    </div>`;
+  }
+
+  html += `<div class="question-block">
+    <p class="question-number">Question ${currentQ + 1}</p>
+    <p class="question-text">${q.text}</p>
+    ${q.sub ? `<p class="question-subtext">${q.sub}</p>` : ''}
+    <div class="options" id="options-${q.id}">`;
+
+  q.options.forEach((opt, i) => {
+    const selected = answers[q.id] !== undefined && answers[q.id].index === i;
+    html += `<button class="option${selected ? ' selected' : ''}" onclick="selectOption('${q.id}', ${i}, ${opt.score})">
+      <span class="option-dot"></span>
+      <span>${opt.text}</span>
+    </button>`;
+  });
+
+  html += `</div></div>`;
+  container.innerHTML = html;
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectOption(qId, index, score) {
+  answers[qId] = { index, score };
+  document.querySelectorAll(`#options-${qId} .option`).forEach((btn, i) => {
+    btn.classList.toggle('selected', i === index);
+  });
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = false;
+}
+
+function goNext() {
+  const q = ALL_QUESTIONS[currentQ];
+  if (answers[q.id] === undefined) return;
+  currentQ++;
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (currentQ === 0) return;
+  currentQ--;
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function showDisclaimer() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('disclaimer-wrapper').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function goBackToCover() {
+  document.getElementById('disclaimer-wrapper').style.display = 'none';
+  document.getElementById('cover').style.display = 'flex';
+  window.scrollTo(0, 0);
+}
+
+function showResults() {
+  document.getElementById('quiz-wrapper').style.display = 'none';
+  document.getElementById('preresults-wrapper').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function renderResults() {
+  document.getElementById('preresults-wrapper').style.display = 'none';
+
+  const sectionScores = {};
+  const sectionMax = {};
+  SECTIONS.forEach(s => {
+    sectionScores[s.id] = 0;
+    sectionMax[s.id] = s.questions.length * 4;
+  });
+
+  let totalScore = 0;
+  ALL_QUESTIONS.forEach(q => {
+    if (answers[q.id] !== undefined) {
+      const sc = answers[q.id].score;
+      totalScore += sc;
+      sectionScores[SECTIONS[q.sectionIndex].id] += sc;
+    }
+  });
+
+  const maxTotal = TOTAL * 4;
+  const pct = Math.round((totalScore / maxTotal) * 100);
+
+  let zone, zoneClass, zoneTitle, zoneBody, zoneItems, quote;
+
+  if (pct >= 65) {
+    zone = 'green'; zoneClass = 'zone-green';
+    zoneTitle = 'Real potential — with honest conditions';
+    zoneBody = 'Your scores point to a relationship where genuine connection exists and there are meaningful signs of capacity for growth. This does not mean the relationship is easy or that avoidant patterns are gone — but it does mean the foundation has something real to build on. The key word here is: conditions.';
+    zoneItems = [
+      'He is actively working on himself — not just acknowledging the pattern',
+      'You are naming your needs clearly, not hoping he will guess them',
+      'The hot-cold cycles are measurably shortening over time',
+      'Your nervous system is not paying a permanent cost for staying',
+    ];
+    quote = 'Loving an avoidant can work — but only when both people are doing the work. Right now, the data suggests he might be one of the ones who actually will.';
+  } else if (pct >= 40) {
+    zone = 'orange'; zoneClass = 'zone-orange';
+    zoneTitle = 'Stuck in the cycle — a decision point, not an endpoint';
+    zoneBody = 'Your scores indicate a relationship in a holding pattern: real feelings on both sides, but not enough forward movement to call it growth. The connection is real. The cost is also real. Right now you are at a decision point — not a verdict. But decision points require a decision, not more waiting.';
+    zoneItems = [
+      'Give him one clear, specific conversation about what needs to change — not a hint, a direct statement',
+      'Set a real internal timeline. Three months. Six months. Decide what you are waiting for, specifically',
+      'Track the next 30 days in the Progress Tracker — with honesty, not hope',
+      'Look at your Cost to You score specifically. That number matters most',
+    ];
+    quote = 'The middle is the most painful place to stay. You deserve a real answer — and the only way to get one is to ask a real question.';
+  } else {
+    zone = 'red'; zoneClass = 'zone-red';
+    zoneTitle = 'The cost is too high — and the data is telling you something';
+    zoneBody = 'Your scores reflect a relationship where the cost to your nervous system, your identity, and your daily life has become significant — and where the pattern of behavior has not shown meaningful signs of changing. This is not a verdict on him or on the love between you. It is an honest read of what your actual answers, taken together, are saying.';
+    zoneItems = [
+      'You have likely already known this for longer than you have admitted',
+      'The love is real. The incompatibility of needs is also real. Both things are true',
+      'Your needs are not too much. They are human. They deserve to be met',
+      'Leaving is not giving up. It is choosing your own nervous system, your own identity, your own future',
+    ];
+    quote = 'You can understand his trauma completely and still decide that you cannot be the person who carries the cost of it. That is not cruelty. That is self-respect.';
+  }
+
+  const sectionPcts = {};
+  SECTIONS.forEach(s => {
+    sectionPcts[s.id] = Math.round((sectionScores[s.id] / sectionMax[s.id]) * 100);
+  });
+
+  const sectionLabels = { effort: 'Effort & Reciprocity', growth: 'Growth vs. Cycling', cost: 'Cost to You', clarity: 'Clarity & Knowing' };
+  const sectionColors = { effort: '#C0392B', growth: '#C9982A', cost: '#D35400', clarity: '#1A7A4A' };
+  const sorted = Object.entries(sectionPcts).sort((a, b) => a[1] - b[1]);
+  const insights = [];
+
+  if (sectionPcts.effort < 50) insights.push({ icon: '⚖️', text: 'Your Effort & Reciprocity score is low. Levine\'s research is direct: a relationship that runs on one person\'s effort is not a relationship — it is a caretaking arrangement. You deserve reciprocity.' });
+  if (sectionPcts.growth < 50) insights.push({ icon: '🔄', text: 'Your Growth vs. Cycling score suggests the pattern is repeating without real change. The difference between growth and cycling is not the apology — it is what comes after the apology.' });
+  if (sectionPcts.cost < 50) insights.push({ icon: '🧠', text: 'Your Cost to You score is significant. Chronic inconsistency changes your nervous system baseline over time. The anxiety you feel is not your personality — it is a response to an unpredictable environment.' });
+  if (sectionPcts.clarity < 50) insights.push({ icon: '🔍', text: 'Your Clarity score suggests you may already know more than you\'re allowing yourself to say out loud. Your gut read on Question 19 — what you\'d tell a friend — is often the most honest answer in this entire quiz.' });
+  if (insights.length === 0) insights.push({ icon: '✓', text: 'Your scores across all four dimensions are relatively high. That is meaningful. Hold onto what is working — and stay honest about what still needs to change.' });
+
+  let breakdownHTML = '';
+  SECTIONS.forEach(s => {
+    const p = sectionPcts[s.id];
+    breakdownHTML += `<div class="breakdown-card"><p class="breakdown-card-title">${sectionLabels[s.id]}</p><div class="breakdown-bar-track"><div class="breakdown-bar-fill" style="width:0%;background:${sectionColors[s.id]}" data-pct="${p}"></div></div><div class="breakdown-score-row"><span>${p < 40 ? 'Needs attention' : p < 65 ? 'Mixed signals' : 'Relatively strong'}</span><strong>${p}%</strong></div></div>`;
+  });
+
+  const insightsHTML = insights.map(i => `<div class="insight-item"><span class="insight-icon">${i.icon}</span><p class="insight-text">${i.text}</p></div>`).join('');
+  const zoneItemsHTML = zoneItems.map(i => `<li>${i}</li>`).join('');
+
+  const rw = document.getElementById('results-wrapper');
+  rw.style.display = 'block';
+  rw.innerHTML = `
+    <div class="results-header">
+      <p class="results-eyebrow">Your Results</p>
+      <h2 class="results-title">Is This Worth Staying For?</h2>
+      <p class="results-subtitle">Based on your 20 answers across four dimensions of attachment health.</p>
+    </div>
+    <div class="score-grid">
+      <div class="score-card"><p class="score-card-label">Overall Score</p><p class="score-card-value" style="color:var(--${zone === 'green' ? 'green' : zone === 'orange' ? 'orange' : 'red'})">${pct}%</p><p class="score-card-sub">of maximum possible</p></div>
+      <div class="score-card"><p class="score-card-label">Raw Points</p><p class="score-card-value">${totalScore}</p><p class="score-card-sub">out of ${maxTotal}</p></div>
+      <div class="score-card"><p class="score-card-label">Weakest Area</p><p class="score-card-value" style="font-size:1.1rem;color:var(--mid)">${sectionLabels[sorted[0][0]]}</p><p class="score-card-sub">${sorted[0][1]}% score</p></div>
+    </div>
+    <div class="outcome-zone ${zoneClass}">
+      <h3>${zoneTitle}</h3>
+      <p>${zoneBody}</p>
+      <ul>${zoneItemsHTML}</ul>
+    </div>
+    <div class="breakdown-grid">${breakdownHTML}</div>
+    <div class="insights-section"><h3>What your scores are telling you</h3>${insightsHTML}</div>
+    <div class="result-quote"><p>"${quote}"</p></div>
+    <div style="background:var(--light);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;">
+      <p style="font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;">Remember</p>
+      <p style="font-size:0.875rem;color:var(--dark);line-height:1.7;">These results are a thinking tool, not a verdict. No score can know the full complexity of your relationship or your heart. The choice — to stay, to leave, to ask for more — belongs entirely to you. If anything in your results brought up difficult feelings, please reach out to someone you trust or a professional.</p>
+    </div>
+    <div class="outcome-zone" style="background:var(--light);border-color:var(--border)">
+      <h3 style="color:var(--dark);font-size:1.1rem">Your next step</h3>
+      <p style="font-size:0.9rem">Take these results to the 30-Day Progress Tracker. Fill it in honestly for 30 days. Then open this quiz again. The answers you give after tracking real data will be different — and more useful — than the answers you gave today.</p>
+    </div>
+    <div class="restart-row"><button class="btn-restart" onclick="restartQuiz()">Retake the Quiz</button></div>
+  `;
+
+  window.scrollTo(0, 0);
+  setTimeout(() => {
+    document.querySelectorAll('.breakdown-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.pct + '%';
+    });
+  }, 200);
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.getElementById('results-wrapper').style.display = 'none';
+  document.getElementById('quiz-wrapper').style.display = 'block';
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
